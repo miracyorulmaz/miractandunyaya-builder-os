@@ -92,49 +92,11 @@ export function HomePage() {
           <div
             className="builder-hero__character"
             role="img"
-            aria-label="Miraç Burak Yorulmaz derinden yavaş adımlarla yaklaşıp elini açıyor"
+            aria-label="Miraç Burak Yorulmaz elini açarak sunum yapıyor"
           >
             <span className="builder-hero__ground-shadow" aria-hidden="true" />
-            <div className="builder-hero__walk-cycle" aria-hidden="true">
-              <img
-                className="builder-hero__portrait builder-hero__portrait--step-a"
-                src="/images/mirac-builder-walking.webp"
-                alt=""
-                width="879"
-                height="1790"
-                decoding="async"
-                fetchPriority="high"
-              />
-              <img
-                className="builder-hero__portrait builder-hero__portrait--step-pass"
-                src="/images/mirac-builder-walk-passing.webp"
-                alt=""
-                width="874"
-                height="1800"
-                decoding="async"
-                fetchPriority="high"
-              />
-              <img
-                className="builder-hero__portrait builder-hero__portrait--step-b"
-                src="/images/mirac-builder-walk-contact-b.webp"
-                alt=""
-                width="873"
-                height="1801"
-                decoding="async"
-                fetchPriority="high"
-              />
-            </div>
             <img
-              className="builder-hero__portrait builder-hero__portrait--gesture"
-              src="/images/mirac-builder-walk-gesture.webp"
-              alt=""
-              width="878"
-              height="1792"
-              decoding="async"
-              fetchPriority="high"
-            />
-            <img
-              className="builder-hero__portrait builder-hero__portrait--presenting"
+              className="builder-hero__portrait builder-hero__portrait--static"
               src="/images/mirac-builder-portrait.webp"
               alt=""
               width="875"

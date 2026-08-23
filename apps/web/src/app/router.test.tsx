@@ -41,6 +41,20 @@ describe("public site ve Builder OS yönetim akışı", () => {
     expect(screen.queryByLabelText("Parola")).not.toBeInTheDocument();
   });
 
+  it("ana sayfa açılış yürüyüşünü yalnız ilk girişte gösterir ve klavyeyle atlatır", async () => {
+    const user = userEvent.setup();
+    renderRoute();
+
+    expect(document.querySelector(".opening-walk-intro")).toBeInTheDocument();
+    const skipButton = screen.getByRole("button", { name: "Tanıtımı geç" });
+    skipButton.focus();
+    expect(skipButton).toHaveFocus();
+    await user.keyboard("{Enter}");
+
+    expect(document.querySelector(".opening-walk-intro")).not.toBeInTheDocument();
+    expect(document.body.style.overflow).toBe("");
+  });
+
   it("public navigation aktif rotayı görsel ve semantik olarak işaretler", () => {
     renderRoute("/iletisim");
     const currentLinks = screen.getAllByRole("link", { name: /^Bağlantı kur$/ })

@@ -1,9 +1,10 @@
 import { Camera, Code2, Menu, Network, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { PropsWithChildren } from "react";
 import { Link, usePathname } from "../app/navigation";
 import { usePublicMetadata } from "../app/publicMetadata";
 import { publicProfile, publicSocials } from "../data/publicSite";
+import { OpeningWalkIntro } from "./OpeningWalkIntro";
 
 const navigationItems = [
   { to: "/calismalar", label: "Çalışmalarım" },
@@ -26,6 +27,10 @@ const socialIcons = {
 export function PublicShell({ children }: PropsWithChildren) {
   const pathname = usePathname();
   const [menuPath, setMenuPath] = useState<string | null>(null);
+  const [introVisible, setIntroVisible] = useState(() => (
+    pathname === "/" && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+  ));
+  const completeIntro = useCallback(() => setIntroVisible(false), []);
   const menuOpen = menuPath === pathname;
   const contactActive = pathname === "/iletisim";
 
@@ -42,6 +47,7 @@ export function PublicShell({ children }: PropsWithChildren) {
 
   return (
     <div className="public-shell">
+      {introVisible ? <OpeningWalkIntro onComplete={completeIntro} /> : null}
       <a className="public-skip-link" href="#main-content">İçeriğe geç</a>
 
       <header className="public-header">
