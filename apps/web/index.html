@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080a0d" />
+    <script>
+      document.documentElement.dataset.entryPaint = "public";
+    </script>
+    <style>
+      :root[data-entry-paint="public"] {
+        background: #080a0d;
+        color-scheme: dark;
+      }
+
+      :root[data-entry-paint="public"] body {
+        margin: 0;
+      }
+
+      :root[data-entry-paint="public"] #root:empty {
+        position: fixed;
+        inset: 0;
+        background: #080a0d;
+      }
+    </style>
+    <link rel="preload" href="/fonts/onest-latin-ext-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="canonical" href="https://miractandunyaya.com/" />
+    <meta
+      name="description"
+      content="Miraç Burak Yorulmaz'ın doğrulanabilir projeleri, çalışma alanları, araştırma kuyruğu ve üç günlük web sprinti."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:title" content="Miraç'tan Dünyaya" />
+    <meta
+      property="og:description"
+      content="Miraç Burak Yorulmaz'ın doğrulanabilir projeleri, çalışma alanları, araştırma kuyruğu ve üç günlük web sprinti."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://miractandunyaya.com/" />
+    <meta property="og:site_name" content="Miraç'tan Dünyaya" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Miraç'tan Dünyaya" />
+    <meta
+      name="twitter:description"
+      content="Miraç Burak Yorulmaz'ın doğrulanabilir projeleri, çalışma alanları, araştırma kuyruğu ve üç günlük web sprinti."
+    />
+    <script id="public-structured-data" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://miractandunyaya.com/#person",
+            "name": "Miraç Burak Yorulmaz",
+            "url": "https://miractandunyaya.com/",
+            "sameAs": [
+              "https://github.com/miracyorulmaz",
+              "https://tr.linkedin.com/in/miracburakyorulmaz",
+              "https://www.instagram.com/miracyorulmazzz/"
+            ],
+            "knowsAbout": [
+              "Ürün geliştirme",
+              "Web",
+              "LLM entegrasyonları",
+              "Otomasyon",
+              "Blockchain"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://miractandunyaya.com/#website",
+            "url": "https://miractandunyaya.com/",
+            "name": "Miraç'tan Dünyaya",
+            "description": "Miraç Burak Yorulmaz'ın doğrulanabilir projeleri, çalışma alanları, araştırma kuyruğu ve üç günlük web sprinti.",
+            "inLanguage": "tr-TR",
+            "creator": { "@id": "https://miractandunyaya.com/#person" }
+          }
+        ]
+      }
+    </script>
+    <title>Miraç'tan Dünyaya</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      if (document.documentElement.dataset.entryPaint === "public") {
+        const root = document.getElementById("root");
+        const entryPaintObserver = new MutationObserver(() => {
+          if (root.firstElementChild) {
+            delete document.documentElement.dataset.entryPaint;
+            entryPaintObserver.disconnect();
+          }
+        });
+
+        entryPaintObserver.observe(root, { childList: true });
+      }
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

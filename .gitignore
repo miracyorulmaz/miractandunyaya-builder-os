@@ -1,0 +1,51 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# JavaScript
+node_modules/
+dist/
+.vite/
+.turbo/
+coverage/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Local data and generated output
+*.db
+*.sqlite
+*.sqlite3
+uploads/
+generated/
+exports/
+backups/
+.data/
+.tmp-media-tools/
+.tmp-osman-frames/
+tmp/
+output/
+.agents/*
+!.agents/skills/
+!.agents/skills/**
+.codex/
+*.log
+*.pdf
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+.vercel
+
+.env*
